@@ -86,6 +86,16 @@ button:hover {
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .panel h3 { margin: .2rem 0 .65rem; font-family: 'Space Mono', monospace; font-size: .95rem; color: #dce1ff; }
+.overview-hero h2 { margin: .25rem 0 .35rem; font-family: 'Space Mono', monospace; }
+.eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--accent-2); }
+.hero-pills { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .55rem; }
+.pill { border: 1px solid rgba(255,107,53,.42); background: rgba(255,107,53,.13); color: #ffd2c2; border-radius: 999px; padding: .28rem .6rem; font-size: .78rem; }
+.token-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .45rem; }
+.token-card { border: 1px solid var(--line-soft); border-radius: 10px; padding: .45rem; background: rgba(255,255,255,.02); }
+.swatch { height: 34px; border-radius: 8px; margin-bottom: .35rem; border: 1px solid rgba(255,255,255,.2); }
+.font-display { font-family: 'Space Mono', monospace; font-size: 1.02rem; }
+.font-body { font-family: 'Outfit', sans-serif; color: var(--muted); }
+.glass-demo { margin-top: .55rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, rgba(19,25,49,.64), rgba(17,24,44,.34)); backdrop-filter: blur(10px); padding: .65rem; box-shadow: 0 12px 30px rgba(3,8,26,.42); }
 
 .status {
   display: grid;
@@ -171,4 +181,5 @@ a { color: var(--accent-2); }
   .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line-soft); }
   .grid2 { grid-template-columns: 1fr; }
   .kanban { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .token-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }

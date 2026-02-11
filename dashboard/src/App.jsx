@@ -154,21 +154,61 @@ export default function App() {
         )}
 
         {tab === 'overview' && (
-          <section className='grid2'>
-            <section className='panel'>
-              <h3>Quick Add Task</h3>
-              <div className='row'>
-                <input value={quickTask} onChange={(e) => setQuickTask(e.target.value)} placeholder='Add high-priority task...' />
-                <select value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>{PRIORITIES.map((p) => <option key={p}>{p}</option>)}</select>
-                <input value={taskCategory} onChange={(e) => setTaskCategory(e.target.value)} placeholder='category' />
-                <button onClick={addTask}>Add</button>
+          <>
+            <section className='panel overview-hero'>
+              <div>
+                <p className='eyebrow'>Phase 1 Foundation</p>
+                <h2>Zyga Design Token System</h2>
+                <p className='subtle'>Approve this foundation first. Then we apply it across all 7 panels.</p>
+              </div>
+              <div className='hero-pills'>
+                <span className='pill'>Glass Morphism</span>
+                <span className='pill'>Electric Orange ⚡</span>
+                <span className='pill'>Premium Dark Ops</span>
               </div>
             </section>
-            <section className='panel'>
-              <h3>Recent Activity</h3>
-              {filteredActivity.slice(0, 6).map((a) => <div key={a.id} className={`log ${a.severity}`}>{a.timestamp} · {a.summary}</div>)}
+
+            <section className='grid2'>
+              <section className='panel'>
+                <h3>Color Palette</h3>
+                <div className='token-grid'>
+                  {[['Base-0', '#070b17'], ['Base-1', '#0a0a1a'], ['Base-2', '#0f1629'], ['Accent', '#ff6b35'], ['Accent Soft', '#ff946f'], ['Success', '#29d38c'], ['Warning', '#f6b73c'], ['Error', '#ff4f6e']].map(([label, hex]) => (
+                    <div key={label} className='token-card'>
+                      <div className='swatch' style={{ background: hex }} />
+                      <b>{label}</b>
+                      <small>{hex}</small>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className='panel'>
+                <h3>Typography Samples</h3>
+                <p className='font-display'>Space Mono — Dashboard Display / Headings</p>
+                <p className='font-body'>Outfit — Body copy, data labels, panel content for readability.</p>
+                <div className='glass-demo'>
+                  <strong>Glass Card Component</strong>
+                  <p>Layered translucency + blur + soft border + depth shadow + hover lift.</p>
+                </div>
+              </section>
             </section>
-          </section>
+
+            <section className='grid2'>
+              <section className='panel'>
+                <h3>Overview Checkpoint — Quick Add Task</h3>
+                <div className='row'>
+                  <input value={quickTask} onChange={(e) => setQuickTask(e.target.value)} placeholder='Add high-priority task...' />
+                  <select value={taskPriority} onChange={(e) => setTaskPriority(e.target.value)}>{PRIORITIES.map((p) => <option key={p}>{p}</option>)}</select>
+                  <input value={taskCategory} onChange={(e) => setTaskCategory(e.target.value)} placeholder='category' />
+                  <button onClick={addTask}>Add</button>
+                </div>
+              </section>
+              <section className='panel'>
+                <h3>Overview Checkpoint — Activity Feed</h3>
+                {filteredActivity.slice(0, 6).map((a) => <div key={a.id} className={`log ${a.severity}`}>{a.timestamp} · {a.summary}</div>)}
+              </section>
+            </section>
+          </>
         )}
 
         {tab === 'kanban' && (
