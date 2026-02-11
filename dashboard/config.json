@@ -1,0 +1,29 @@
+{
+  "bot": {
+    "name": "Zyga Command Dashboard",
+    "emoji": "⚡"
+  },
+  "theme": {
+    "preset": "dark",
+    "accent": "#ff6b35",
+    "accentSecondary": "#ff946f"
+  },
+  "panels": {
+    "kanban": true,
+    "sessions": true,
+    "crons": true,
+    "skills": true,
+    "tokenUsage": true,
+    "subagentUsage": true,
+    "models": true
+  },
+  "refresh": {
+    "intervalSeconds": 30,
+    "autoRefresh": true
+  },
+  "server": {
+    "port": 5000,
+    "host": "127.0.0.1"
+  },
+  "openclawPath": "~/.openclaw"
+}

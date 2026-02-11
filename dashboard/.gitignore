@@ -1,28 +1,21 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# OS
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
 
-# SQLite temp files
-server/data/*.db-shm
-server/data/*.db-wal
+# Editor
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Generated data (contains local system info)
+data.json
+
+# Local overrides (users should copy from examples/)
+# config.json is included as example, users can modify
+.DS_Store
+__pycache__/
+*.pyc
+server.log
