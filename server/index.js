@@ -10,6 +10,7 @@ import path from 'path';
 import http from 'http';
 import os from 'os';
 import { fileURLToPath } from 'url';
+import { readOverviewData, readAgentStatus, readHeartbeatStatus } from './lib/openclaw-reader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -380,14 +381,10 @@ app.put('/api/documents/:filename', async (req, res) => {
 });
 
 // --- OVERVIEW API (OpenClaw operational monitoring) ---
-// Serves from overview-mock.json. See server/lib/openclaw-reader.js for Layer 2 (real SQLite).
-
-const OVERVIEW_MOCK_PATH = path.join(DATA_DIR, 'overview-mock.json');
 
 app.get('/api/overview', async (req, res) => {
   try {
-    const data = await readJson(OVERVIEW_MOCK_PATH);
-    if (!data) return res.status(404).json({ error: 'Overview data not found' });
+    const data = await readOverviewData();
     res.json(data);
   } catch (err) {
     console.error('GET /api/overview', err);
@@ -407,8 +404,15 @@ const DEFAULT_AGENT_STATUS = {
   hasHelpers: true,
 };
 
-app.get('/api/agent-status', (req, res) => {
-  res.json(agentStatusOverride || DEFAULT_AGENT_STATUS);
+app.get('/api/agent-status', async (req, res) => {
+  try {
+    if (agentStatusOverride) return res.json(agentStatusOverride);
+    const live = await readAgentStatus();
+    res.json(live || DEFAULT_AGENT_STATUS);
+  } catch (err) {
+    console.error('GET /api/agent-status', err);
+    res.json(DEFAULT_AGENT_STATUS);
+  }
 });
 
 // Dev: override status for testing avatar animations
@@ -452,7 +456,14 @@ let heartbeatState = {
   result: null, // last result message
 };
 
-app.get('/api/heartbeat-status', (req, res) => {
+app.get('/api/heartbeat-status', async (req, res) => {
+  try {
+    const live = await readHeartbeatStatus();
+    // If we can't detect heartbeat jobs, still return compatible shape.
+    if (live) return res.json(live);
+  } catch (err) {
+    console.error('GET /api/heartbeat-status', err);
+  }
   res.json(heartbeatState);
 });
 
