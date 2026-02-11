@@ -6,7 +6,6 @@ const dataDir = path.resolve('server', 'data')
 fs.mkdirSync(dataDir, { recursive: true })
 
 const db = new Database(path.join(dataDir, 'zyga-dashboard.db'))
-
 db.pragma('journal_mode = WAL')
 
 db.exec(`
@@ -34,6 +33,15 @@ CREATE TABLE IF NOT EXISTS conversations (
   channel TEXT NOT NULL DEFAULT 'webchat',
   preview TEXT DEFAULT '',
   updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS conversation_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  conversation_id INTEGER NOT NULL,
+  role TEXT NOT NULL,
+  content TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS goals (
@@ -84,8 +92,18 @@ const seed = () => {
       'INSERT INTO conversations (title, channel, preview, updated_at) VALUES (?, ?, ?, ?)'
     )
     const ts = now()
-    insert.run('Webchat Session', 'webchat', 'Planning assistant dashboard and workflow.', ts)
-    insert.run('Telegram Session', 'telegram', 'Connectivity test and quick Q&A.', ts)
+    const webchatId = insert.run('Webchat Session', 'webchat', 'Planning assistant dashboard and workflow.', ts)
+      .lastInsertRowid
+    const telegramId = insert.run('Telegram Session', 'telegram', 'Connectivity test and quick Q&A.', ts)
+      .lastInsertRowid
+
+    const msgInsert = db.prepare(
+      'INSERT INTO conversation_messages (conversation_id, role, content, created_at) VALUES (?, ?, ?, ?)'
+    )
+    msgInsert.run(webchatId, 'user', 'Could you build a dashboard on port 500?', ts)
+    msgInsert.run(webchatId, 'assistant', 'Yes — building functionality-first MVP now.', ts)
+    msgInsert.run(telegramId, 'user', 'Who is the father of the nation of India?', ts)
+    msgInsert.run(telegramId, 'assistant', 'Mahatma Gandhi.', ts)
   }
 
   const goalCount = db.prepare('SELECT COUNT(*) AS count FROM goals').get().count

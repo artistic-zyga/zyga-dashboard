@@ -33,25 +33,23 @@ app.patch('/api/state', (req, res) => {
          updated_at = ?
      WHERE id = 1`
   ).run(mode, status_note, emoji, now())
-  const updated = db.prepare('SELECT * FROM assistant_state WHERE id = 1').get()
-  res.json(updated)
+  res.json(db.prepare('SELECT * FROM assistant_state WHERE id = 1').get())
 })
 
 app.get('/api/tasks', (_, res) => {
-  const rows = db.prepare('SELECT * FROM tasks ORDER BY updated_at DESC').all()
-  res.json(rows)
+  res.json(db.prepare('SELECT * FROM tasks ORDER BY updated_at DESC').all())
 })
 
 app.post('/api/tasks', (req, res) => {
   const { title, description = '', status = 'inbox', priority = 'medium' } = req.body
+  if (!title?.trim()) return res.status(400).json({ error: 'title required' })
   const ts = now()
   const info = db
     .prepare(
       'INSERT INTO tasks (title, description, status, priority, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
     )
-    .run(title, description, status, priority, ts, ts)
-  const row = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid)
-  res.status(201).json(row)
+    .run(title.trim(), description, status, priority, ts, ts)
+  res.status(201).json(db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid))
 })
 
 app.patch('/api/tasks/:id', (req, res) => {
@@ -66,24 +64,32 @@ app.patch('/api/tasks/:id', (req, res) => {
          updated_at = ?
      WHERE id = ?`
   ).run(title, description, status, priority, now(), id)
-
-  const updated = db.prepare('SELECT * FROM tasks WHERE id = ?').get(id)
-  res.json(updated)
+  res.json(db.prepare('SELECT * FROM tasks WHERE id = ?').get(id))
 })
 
-app.get('/api/memories', (_, res) => {
-  const rows = db.prepare('SELECT * FROM memories ORDER BY memory_type, updated_at DESC').all()
+app.get('/api/memories', (req, res) => {
+  const q = req.query.q?.toString().trim()
+  if (!q) return res.json(db.prepare('SELECT * FROM memories ORDER BY memory_type, updated_at DESC').all())
+
+  const rows = db
+    .prepare(
+      `SELECT * FROM memories
+       WHERE title LIKE ? OR content LIKE ? OR memory_type LIKE ?
+       ORDER BY updated_at DESC`
+    )
+    .all(`%${q}%`, `%${q}%`, `%${q}%`)
   res.json(rows)
 })
 
 app.post('/api/memories', (req, res) => {
   const { memory_type, title, content } = req.body
-  const ts = now()
+  if (!memory_type || !title?.trim() || !content?.trim()) {
+    return res.status(400).json({ error: 'memory_type, title, content required' })
+  }
   const info = db
     .prepare('INSERT INTO memories (memory_type, title, content, updated_at) VALUES (?, ?, ?, ?)')
-    .run(memory_type, title, content, ts)
-  const row = db.prepare('SELECT * FROM memories WHERE id = ?').get(info.lastInsertRowid)
-  res.status(201).json(row)
+    .run(memory_type, title.trim(), content.trim(), now())
+  res.status(201).json(db.prepare('SELECT * FROM memories WHERE id = ?').get(info.lastInsertRowid))
 })
 
 app.patch('/api/memories/:id', (req, res) => {
@@ -97,28 +103,50 @@ app.patch('/api/memories/:id', (req, res) => {
          updated_at = ?
      WHERE id = ?`
   ).run(memory_type, title, content, now(), id)
-  const updated = db.prepare('SELECT * FROM memories WHERE id = ?').get(id)
-  res.json(updated)
+  res.json(db.prepare('SELECT * FROM memories WHERE id = ?').get(id))
 })
 
 app.get('/api/conversations', (_, res) => {
-  const rows = db.prepare('SELECT * FROM conversations ORDER BY updated_at DESC').all()
-  res.json(rows)
+  res.json(db.prepare('SELECT * FROM conversations ORDER BY updated_at DESC').all())
 })
 
-app.post('/api/conversations', (req, res) => {
-  const { title, channel = 'webchat', preview = '' } = req.body
+app.get('/api/conversations/:id/messages', (req, res) => {
+  const { id } = req.params
+  res.json(
+    db.prepare('SELECT * FROM conversation_messages WHERE conversation_id = ? ORDER BY id ASC').all(id)
+  )
+})
+
+app.post('/api/conversations/:id/messages', (req, res) => {
+  const { id } = req.params
+  const { role = 'user', content } = req.body
+  if (!content?.trim()) return res.status(400).json({ error: 'content required' })
   const ts = now()
   const info = db
-    .prepare('INSERT INTO conversations (title, channel, preview, updated_at) VALUES (?, ?, ?, ?)')
-    .run(title, channel, preview, ts)
-  const row = db.prepare('SELECT * FROM conversations WHERE id = ?').get(info.lastInsertRowid)
-  res.status(201).json(row)
+    .prepare('INSERT INTO conversation_messages (conversation_id, role, content, created_at) VALUES (?, ?, ?, ?)')
+    .run(id, role, content.trim(), ts)
+
+  db.prepare('UPDATE conversations SET preview = ?, updated_at = ? WHERE id = ?').run(content.trim(), ts, id)
+
+  res.status(201).json(db.prepare('SELECT * FROM conversation_messages WHERE id = ?').get(info.lastInsertRowid))
+})
+
+app.post('/api/conversations/:id/task-from-message', (req, res) => {
+  const { id } = req.params
+  const { message, priority = 'medium' } = req.body
+  if (!message?.trim()) return res.status(400).json({ error: 'message required' })
+  const ts = now()
+  const info = db
+    .prepare(
+      'INSERT INTO tasks (title, description, status, priority, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
+    )
+    .run(`From chat #${id}`, message.trim(), 'inbox', priority, ts, ts)
+
+  res.status(201).json(db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid))
 })
 
 app.get('/api/goals', (_, res) => {
-  const rows = db.prepare('SELECT * FROM goals ORDER BY updated_at DESC').all()
-  res.json(rows)
+  res.json(db.prepare('SELECT * FROM goals ORDER BY updated_at DESC').all())
 })
 
 app.patch('/api/goals/:id', (req, res) => {
@@ -132,8 +160,7 @@ app.patch('/api/goals/:id', (req, res) => {
          updated_at = ?
      WHERE id = ?`
   ).run(name, progress, notes, now(), id)
-  const updated = db.prepare('SELECT * FROM goals WHERE id = ?').get(id)
-  res.json(updated)
+  res.json(db.prepare('SELECT * FROM goals WHERE id = ?').get(id))
 })
 
 app.use(express.static(distPath))
