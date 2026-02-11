@@ -31,7 +31,7 @@ npm run dev
 ```
 
 - Frontend: `http://localhost:5173`
-- API: `http://localhost:500` (requires elevated rights on Linux because port <1024)
+- API: `http://localhost:5000`
 
 ## Production-ish local run on port 500
 
@@ -42,13 +42,7 @@ npm run build
 npm start
 ```
 
-Then open: `http://localhost:500`
-
-If Linux blocks port 500 with `EACCES`, run with sudo or grant node bind capability:
-
-```bash
-sudo setcap 'cap_net_bind_service=+ep' $(readlink -f $(which node))
-```
+Then open: `http://localhost:5000`
 
 ## Notes
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
-const API = 'http://localhost:500/api'
+const API = import.meta.env.VITE_API_BASE || 'http://localhost:5000/api'
 const COLUMNS = [
   { key: 'inbox', label: 'Inbox' },
   { key: 'in-progress', label: 'In Progress' },
