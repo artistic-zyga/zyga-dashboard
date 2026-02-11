@@ -144,7 +144,10 @@ button:hover {
 .card small, .subtle { color: var(--muted); }
 
 .row { display: flex; gap: .5rem; align-items: center; }
+.row.filters { margin-bottom: .55rem; }
+.row.mini { margin-top: .35rem; }
 input, textarea { width: 100%; }
+select { min-width: 120px; }
 textarea { min-height: 78px; }
 
 .log { border: 1px solid rgba(128, 149, 240, .36); border-radius: 10px; padding: .45rem .55rem; margin-bottom: .4rem; }
