@@ -1,241 +1,37 @@
-:root {
-  color: #eff1ff;
-  background: #090b12;
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-}
+:root { color: #eff1ff; background: #090b12; font-family: Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at top right, #1f2542, #090b12 45%); }
+.layout { min-height: 100vh; display: grid; grid-template-columns: 260px 1fr; }
+.sidebar { border-right: 1px solid #2d3356; padding: 1rem; background: rgba(11,13,24,.95); }
+.sub { opacity: .7; margin-top: .2rem; }
+.tablist { display: grid; gap: .4rem; }
+.tablist button { text-transform: capitalize; text-align: left; }
+.tablist .active { border-color: #6f8cff; }
+.main { padding: 1rem; }
+.panel { border: 1px solid #2b3358; border-radius: 14px; background: rgba(14,18,34,.86); padding: .9rem; margin-bottom: .8rem; }
+.status { display: grid; gap: .35rem; }
+.status-badge { font-weight: 700; padding: .35rem .55rem; border-radius: 10px; width: fit-content; }
+.status-badge.ok { background: #143124; color: #98f4bf; }
+.status-badge.warn { background: #302712; color: #f8d98c; }
+.status-badge.sleep { background: #1a2140; color: #9bb3ff; }
+.status-badge.bad { background: #3c1822; color: #ff9db0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.kanban { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .55rem; }
+.column { background: #0f1429; border: 1px solid #273160; border-radius: 10px; padding: .45rem; min-height: 200px; }
+.card { display:block; width:100%; text-align:left; border: 1px solid #2f3a6c; border-radius: 10px; padding: .55rem; margin-bottom: .45rem; background: #10162d; color: inherit; }
+.row { display: flex; gap: .5rem; align-items: center; }
+input, textarea, button { background: #11182f; color: #eff1ff; border: 1px solid #2b3768; border-radius: 10px; padding: .5rem .7rem; }
+input, textarea { width: 100%; }
+button:hover { border-color: #6f8cff; cursor: pointer; }
+.log { border: 1px solid #32406f; border-radius: 10px; padding: .45rem; margin-bottom: .4rem; }
+.log.success { border-color: #2e7d59; }
+.log.warning { border-color: #8a6b2e; }
+.log.error { border-color: #9a3f4f; }
+.msg.user { border-left: 3px solid #6f8cff; padding-left: .5rem; }
+.msg.assistant { border-left: 3px solid #62c38f; padding-left: .5rem; }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: radial-gradient(circle at top right, #1e2440, #090b12 45%);
-}
-
-.layout {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 300px 1fr;
-}
-
-.sidebar {
-  border-right: 1px solid #2d3356;
-  padding: 1rem;
-  background: rgba(11, 13, 24, 0.9);
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: auto;
-}
-
-.sidebar h1 {
-  margin-bottom: 0;
-}
-
-.sub {
-  opacity: 0.65;
-  margin-top: 0.2rem;
-}
-
-.main {
-  padding: 1.2rem;
-}
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-}
-
-.presence {
-  border: 1px solid #2c355f;
-  border-radius: 16px;
-  padding: 0.6rem 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 230px;
-  background: #0f1428;
-}
-
-.presence .emoji {
-  font-size: 1.7rem;
-}
-
-.presence.working .emoji {
-  animation: pulse 1.2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px #ffcc66); }
-  50% { transform: scale(1.15); filter: drop-shadow(0 0 9px #ffcc66); }
-}
-
-.controls {
-  margin: 0.8rem 0;
-  display: flex;
-  gap: 0.6rem;
-}
-
-button,
-input,
-textarea,
-select {
-  background: #11182f;
-  color: #eff1ff;
-  border: 1px solid #2b3768;
-  border-radius: 10px;
-  padding: 0.55rem 0.75rem;
-}
-
-button:hover {
-  border-color: #6f8cff;
-  cursor: pointer;
-}
-
-.panel {
-  border: 1px solid #2b3358;
-  border-radius: 16px;
-  background: rgba(14, 18, 34, 0.82);
-  padding: 1rem;
-  margin: 0.9rem 0;
-}
-
-.task-form,
-.memory-form {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
-  margin-bottom: 0.7rem;
-}
-
-.memory-form textarea {
-  min-height: 70px;
-}
-
-.task-form input:first-child {
-  grid-column: span 2;
-}
-
-.memory-form textarea,
-.memory-form input,
-.memory-form select,
-.memory-form button {
-  grid-column: span 3;
-}
-
-.kanban {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-
-.column {
-  background: rgba(12, 16, 31, 0.8);
-  border: 1px solid #26305a;
-  border-radius: 12px;
-  padding: 0.6rem;
-}
-
-.card {
-  border: 1px solid #2f3a6c;
-  border-radius: 12px;
-  padding: 0.6rem;
-  margin-bottom: 0.55rem;
-  background: #10162d;
-}
-
-.convo {
-  width: 100%;
-  text-align: left;
-}
-
-.convo.active {
-  border-color: #6f8cff;
-}
-
-.convo span,
-.card small,
-.card p {
-  opacity: 0.75;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.split {
-  display: grid;
-  grid-template-columns: minmax(260px, 370px) 1fr;
-  gap: 0.8rem;
-}
-
-.thread-box {
-  max-height: 320px;
-  overflow: auto;
-  margin-bottom: .5rem;
-}
-
-.msg {
-  border: 1px solid #2f3a6c;
-  border-radius: 10px;
-  padding: .5rem;
-  margin-bottom: .45rem;
-  background: #0f1427;
-}
-
-.msg.user {
-  border-color: #4760c8;
-}
-
-.memory-list {
-  max-height: 300px;
-  overflow: auto;
-}
-
-.goals {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.meter {
-  width: 100%;
-  height: 10px;
-  border-radius: 100px;
-  background: #1a223f;
-  overflow: hidden;
-  margin-top: 0.4rem;
-}
-
-.meter span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #6889ff, #a667ff);
-}
-
-@media (max-width: 1050px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid #2d3356;
-  }
-
-  .kanban {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .split,
-  .goals {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .kanban { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
