@@ -352,3 +352,5 @@ The dashboard is designed to work with [OpenClaw](https://github.com/mudrii/open
 ## License
 
 MIT
+
+<!-- zyga-sync-test: 2026-02-16 -->
