@@ -13,6 +13,7 @@ function mapDeliverable(item: api.DeliverableItem): Deliverable {
     frequency: (item.frequency as 'Daily' | 'Weekly' | 'Monthly') || 'Daily',
     tag,
     icon: item.emoji || '📁',
+    url: item.url || item.drive_folder_url,
   };
 }
 

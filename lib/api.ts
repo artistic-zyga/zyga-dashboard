@@ -319,6 +319,8 @@ export interface DeliverableItem {
   enabled: boolean;
   last_run?: string;
   description?: string;
+  url?: string;
+  drive_folder_url?: string;
 }
 
 export interface DeliverablesResponse {

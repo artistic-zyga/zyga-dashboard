@@ -1,0 +1,119 @@
+{
+  "agent": {
+    "name": "Rohan Hale",
+    "role": "Lead Cybersecurity Analyst",
+    "reports_to": "Zyga",
+    "default_model": "Flash25",
+    "deep_reasoning_model": "Kimi",
+    "gpt_models_require_approval": true
+  },
+  "entries": [
+    {
+      "timestamp_utc": "2026-02-15T00:12:25Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "OpenClaw CLI unavailable in PATH (security audit/update status could not run). Exposure snapshot shows services listening on public interfaces including TCP 5000 (dashboard) and TCP 3002 (API), plus SSH on Tailscale IP.",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ufw status",
+        "firewall-cmd --state",
+        "nft list ruleset"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Restore OpenClaw CLI access (PATH/binary), rerun audit/update checks, and validate intended exposure for ports 5000/3002; confirm host firewall tool availability and policy."
+    },
+    {
+      "timestamp_utc": "2026-02-15T06:12:00Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "Read-only cycle partially blocked: openclaw security audit and openclaw update status failed (command not found). Exposure snapshot shows externally bound services on TCP 5000 and TCP 3002, with no detectable host firewall tooling (ufw/nft/firewalld absent).",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ss -ltnp",
+        "ufw status",
+        "nft list ruleset",
+        "firewall-cmd --state"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Immediate: restore openclaw CLI in PATH and rerun required audit/update checks. Validate whether ports 5000/3002 should be internet-exposed; restrict via reverse proxy/firewall if not intended. Install/verify firewall control plane and baseline policy."
+    },
+    {
+      "timestamp_utc": "2026-02-15T12:12:00Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "Required OpenClaw checks could not run because `openclaw` CLI is not available in PATH. Exposure snapshot shows externally bound TCP services on 0.0.0.0:5000 and *:3002; no host firewall tooling detected (ufw/firewalld/nft/iptables absent).",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ss -ltnp",
+        "command -v openclaw",
+        "command -v ufw",
+        "command -v firewall-cmd",
+        "command -v nft",
+        "command -v iptables"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Restore OpenClaw CLI accessibility on host and rerun audit/update checks. Verify whether public binds on ports 5000/3002 are intentional; if not, restrict exposure (bind localhost/reverse proxy/firewall). Install and enforce a host firewall baseline."
+    },
+    {
+      "timestamp_utc": "2026-02-15T18:12:00Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "OpenClaw checks completed: 0 critical, 3 warnings (trusted proxies unset, ineffective denyCommands entries, fallback model tier warning), update available (npm latest 2026.2.14). Exposure snapshot still shows internet-facing listeners on TCP 5000 and TCP 3002, with no detected host firewall tooling (ufw/firewalld/nft/iptables not installed).",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ufw status",
+        "firewall-cmd --state",
+        "nft list ruleset",
+        "iptables -S"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Immediate review of exposure on ports 5000/3002; restrict to localhost/reverse proxy/firewall if not intentionally public. Correct denyCommands names, set trusted proxies if behind reverse proxy, and plan update to latest release after compatibility check."
+    },
+    {
+      "timestamp_utc": "2026-02-16T00:12:00Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "OpenClaw audit completed with 0 critical, 5 warnings, 1 info; warnings include trusted_proxies_missing, ineffective denyCommands entries, weak fallback model tier, and permissive extension/plugin loading posture. Update status reports stable channel with npm latest 2026.2.14 available. Exposure snapshot shows internet-facing listeners on TCP 5000, TCP 3002, and TCP 8888; host firewall tooling/status unavailable (ufw/firewalld/nft not present).",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ufw status",
+        "firewall-cmd --state",
+        "nft list ruleset"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Immediate: validate whether 5000/3002/8888 must be publicly reachable; restrict bind scope or enforce ingress controls. Remediate audit warnings (trusted proxies, denyCommands exact names, plugin allowlist/tool policy, stronger fallback models) and schedule update window for 2026.2.14."
+    },
+    {
+      "timestamp_utc": "2026-02-16T06:12:00Z",
+      "check_type": "light",
+      "risk_level": "High",
+      "findings_summary": "OpenClaw audit completed (0 critical, 5 warnings, 1 info) and update status shows stable channel update available (npm 2026.2.15). Host exposure snapshot shows internet-facing listeners on TCP 5000, TCP 3002, and TCP 8888; firewall tools/status unavailable (ufw/firewalld/nft not installed).",
+      "commands_executed": [
+        "openclaw security audit",
+        "openclaw update status",
+        "ss -ltnup",
+        "ufw status",
+        "firewall-cmd --state",
+        "nft list ruleset"
+      ],
+      "model_used": "Flash25",
+      "follow_up_required": true,
+      "follow_up_notes": "Immediate: confirm whether 5000/3002/8888 are intended public endpoints; if not, restrict bind scope or apply ingress controls. Remediate audit warnings (trusted proxies, denyCommands exact names, plugin allowlist/tool policy, fallback model tier) and plan update to 2026.2.15 after compatibility validation."
+    }
+  ]
+}

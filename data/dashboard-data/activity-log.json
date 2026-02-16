@@ -1,6 +1,139 @@
 {
   "entries": [
     {
+      "id": "hb-2026-02-15-1741",
+      "timestamp": "2026-02-15T17:41:00Z",
+      "type": "heartbeat",
+      "color": "orange",
+      "description": "Heartbeat: Dashboard UP, no new notes, 1 task in progress (n8n security report - stalled since Feb 11), 1 pending (YouTube API setup)"
+    },
+    {
+      "id": "14423492-8038-413a-8015-fa397b81530a",
+      "timestamp": "2026-02-15T17:13:06Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Created and delivered Morning Brief assets for 2026-02-15 (.md, .pdf, .mp3), uploaded to Drive folder https://drive.google.com/drive/folders/1IGJe-J8Y5Vg1XpRKCPXFpJ80RIahNua9; Telegram send blocked in this runtime (cross-context messaging denied)."
+    },
+    {
+      "id": "e97ca8cd-2bdb-429b-8260-4cfab33f22a3",
+      "timestamp": "2026-02-15T03:52:31Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Delivered 5-minute AvaNeural morning brief to Telegram via binary-container workaround after repeated sendAudio failures for Edge TTS outputs."
+    },
+    {
+      "id": "3caf17dc-9a00-4faf-8d20-c394091063b4",
+      "timestamp": "2026-02-15T03:40:19Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Created new 5-minute AvaNeural-style morning brief document and attempted Telegram delivery using Edge TTS (en-US-AvaNeural); generation succeeded but Telegram sendAudio failed for Edge output format in current runtime."
+    },
+    {
+      "id": "4dc65b31-4cac-4b7e-be60-85da8d7d2dbb",
+      "timestamp": "2026-02-15T03:32:19Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Updated docs with morning brief narrative script in dashboard document morning-brief-2026-02-15.md as requested."
+    },
+    {
+      "id": "3a08d1a7-f962-4aae-b5eb-0501001e1214",
+      "timestamp": "2026-02-15T03:29:55Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Tested Edge TTS (en-IN-NeerjaNeural) for a natural Zyga sample; audio generation succeeded locally, but Telegram sendAudio delivery failed in current runtime."
+    },
+    {
+      "id": "bac4ada0-9f80-4202-a343-f0a349236987",
+      "timestamp": "2026-02-15T03:24:20Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Sent Telegram morning brief voice message using OpenClaw TTS pipeline as requested (Nova test request)."
+    },
+    {
+      "id": "5af9c5cb-9da8-4862-af53-b29a91053224",
+      "timestamp": "2026-02-15T03:07:11Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Morning brief recovery: generated and sent catch-up Telegram voice briefing, created dashboard doc morning-brief-2026-02-15.md, and updated documents index."
+    },
+    {
+      "id": "051b4f37-477a-4974-b733-af83da84f84c",
+      "timestamp": "2026-02-15T03:07:11Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Fixed morning brief cron delivery/fallback: pinned Telegram channel delivery and added web_fetch RSS fallback + mandatory digest/doc update even when web_search is unavailable."
+    },
+    {
+      "id": "41276254-8ad0-49c1-b159-4d53a1e7081d",
+      "timestamp": "2026-02-14T21:19:01Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Updated 06:30 IST morning voice-brief cron with Jeswin preferences: India politics first, AI/tech, economics/business, global brief, fun fact; include specified creator/source list + additional relevant sources; maintain natural Zyga tone."
+    },
+    {
+      "id": "6b548bf5-137c-4270-b829-ac41b40a4d0c",
+      "timestamp": "2026-02-14T21:01:30Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Set up free local Zyga voice pipeline in workspace (Piper-based), generated a new natural intro sample, delivered it to Telegram, and scheduled daily 06:30 IST morning voice briefing cron (isolated agentTurn)."
+    },
+    {
+      "id": "6958f640-1400-4d3d-a260-a20c4776df4d",
+      "timestamp": "2026-02-14T20:54:06Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Retried ElevenLabs custom voice generation with provided voice ID; API returned 402 payment_required (current plan cannot use library voices via API)."
+    },
+    {
+      "id": "b664ec35-c79f-4407-80b3-797c8d083f6b",
+      "timestamp": "2026-02-14T20:47:43Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Attempted ElevenLabs voice generation with provided voice ID for Telegram intro; blocked by ElevenLabs API HTTP 402 (credits/billing required)."
+    },
+    {
+      "id": "3058892f-f76c-4b86-9ab0-f32344a8197b",
+      "timestamp": "2026-02-14T20:38:00Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Generated and sent a Telegram voice-note sample (~30s) using built-in TTS to validate daily voice briefing format."
+    },
+    {
+      "id": "ee3ea674-685b-4b44-b8b3-314f41f2f474",
+      "timestamp": "2026-02-14T20:33:09Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Notion integration completed: configured secure local token workflow (.secrets/notion.env) and successfully posted confirmation message to Notion page \"Zyga's Workspace\" via API."
+    },
+    {
+      "id": "bdd0dc39-4f0b-49b8-9fb6-ee443e8f0fcf",
+      "timestamp": "2026-02-14T17:53:12.407996Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Completed task: Tell a Joke. Prepared and delivered a cricket joke for Jeswin."
+    },
+    {
+      "id": "36b3de7c-f056-4d15-b239-d4c34d5d9aa8",
+      "timestamp": "2026-02-11T21:23:26.704102Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Reworked refrigerator report to target near-budget models (₹22k–₹25.5k) and updated recommendation to Samsung 236L 3★ convertible at ₹25,490 as primary pick."
+    },
+    {
+      "id": "778d9611-720f-4eef-8bc4-294ea28216c7",
+      "timestamp": "2026-02-11T21:16:32.907243Z",
+      "type": "completed",
+      "color": "green",
+      "description": "Completed refrigerator research task: shortlisted top 10 options under ₹25,000 (Family of 3 filter), created refrigerator-comparison-feb11.md, and added it to documents index with recommendation for Chennai family of 3."
+    },
+    {
+      "id": "bbfdc470-b142-4090-bd96-0fd274b7d9c7",
+      "timestamp": "2026-02-11T21:05:18.769116Z",
+      "type": "info",
+      "color": "blue",
+      "description": "Started task: Find the top 10 refrigerators under 25,000 in Flipkart. Moved from To Do to In Progress."
+    },
+    {
       "id": "1",
       "timestamp": "2026-02-11T13:29:00Z",
       "type": "heartbeat",

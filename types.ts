@@ -28,6 +28,7 @@ export interface Deliverable {
   frequency: 'Daily' | 'Weekly' | 'Monthly';
   tag: string;
   icon: string; // Emoji char
+  url?: string;
 }
 
 export type AgentState = 'working' | 'idle' | 'thinking' | 'sleeping' | 'error' | 'executing_cron';

@@ -1,12 +1,84 @@
 {
   "documents": [
     {
+      "filename": "security-report-sample-2026-02-14.md",
+      "title": "security report sample 2026 02 14",
+      "emoji": "📄",
+      "category": "Security",
+      "created_at": "2026-02-16T10:24:00.025Z",
+      "updated_at": "2026-02-16T10:24:00.025Z"
+    },
+    {
       "filename": "openclaw-weekly-report.md",
       "title": "Weekly Ops Report — Feb 16, 2026",
       "emoji": "📊",
       "category": "Report",
       "created_at": "2026-02-16T08:21:46.825Z",
       "updated_at": "2026-02-16T10:09:07.411Z"
+    },
+    {
+      "filename": "morning-brief-2026-02-16-designed.md",
+      "title": "Morning Brief — 2026-02-16 (Designed)",
+      "emoji": "📰",
+      "category": "Report",
+      "created_at": "2026-02-16",
+      "updated_at": "2026-02-16"
+    },
+    {
+      "filename": "morning-brief-2026-02-16.md",
+      "title": "Zyga Morning Brief - February 16, 2026",
+      "emoji": "🎙️",
+      "category": "Report",
+      "created_at": "2026-02-16",
+      "updated_at": "2026-02-16"
+    },
+    {
+      "filename": "morning-brief-implementation-todo-2026-02-15.md",
+      "title": "Morning Brief Implementation Todo (from Setup Guide)",
+      "emoji": "✅",
+      "category": "Project",
+      "created_at": "2026-02-15",
+      "updated_at": "2026-02-15"
+    },
+    {
+      "filename": "security-audit-weekly-2026-W07.md",
+      "title": "Weekly Security Audit Summary — 2026-W07",
+      "emoji": "🛡️",
+      "category": "Security",
+      "created_at": "2026-02-15",
+      "updated_at": "2026-02-15"
+    },
+    {
+      "filename": "security-audit-daily-2026-02-15.md",
+      "title": "Daily Security Audit Report — 2026-02-15",
+      "emoji": "🛡️",
+      "category": "Security",
+      "created_at": "2026-02-15",
+      "updated_at": "2026-02-15"
+    },
+    {
+      "filename": "morning-brief-2026-02-15-ava.md",
+      "title": "Morning Brief — 2026-02-15 (AvaNeural Script)",
+      "emoji": "🎙️",
+      "category": "Report",
+      "created_at": "2026-02-15",
+      "updated_at": "2026-02-15"
+    },
+    {
+      "filename": "morning-brief-2026-02-15.md",
+      "title": "Morning Brief — 2026-02-15",
+      "emoji": "🎙️",
+      "category": "Report",
+      "created_at": "2026-02-15",
+      "updated_at": "2026-02-15"
+    },
+    {
+      "filename": "refrigerator-comparison-feb11.md",
+      "title": "Refrigerator Comparison Under ₹25,000 (Flipkart)",
+      "emoji": "🧊",
+      "category": "Analysis",
+      "created_at": "2026-02-11",
+      "updated_at": "2026-02-11"
     },
     {
       "filename": "n8n-security-vulnerability-report.md",

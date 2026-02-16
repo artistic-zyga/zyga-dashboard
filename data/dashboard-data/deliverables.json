@@ -2,14 +2,15 @@
   "deliverables": [
     {
       "id": "1",
-      "name": "Daily AI Pulse",
+      "name": "Daily Morning Brief",
       "emoji": "🤖",
       "frequency": "Daily",
       "type": "folder",
-      "cron_expression": "0 8 * * *",
+      "cron_expression": "30 6 * * *",
       "enabled": true,
       "last_run": "2026-02-11T08:00:00Z",
-      "description": "Daily briefing on AI industry news and developments"
+      "description": "Daily morning briefing with AI/India/business/global updates",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1FAcirqmT-wMSeFCy7qPhaXCJ0xwUPoaf"
     },
     {
       "id": "2",
@@ -24,17 +25,42 @@
     },
     {
       "id": "3",
-      "name": "Security Audits",
+      "name": "Security Audit (Daily)",
       "emoji": "🔒",
-      "frequency": "Weekly",
+      "frequency": "Daily",
       "type": "folder",
-      "cron_expression": "0 10 * * 1",
+      "cron_expression": "0 21 * * *",
       "enabled": true,
-      "last_run": "2026-02-10T10:00:00Z",
-      "description": "Weekly security vulnerability scan and report"
+      "last_run": "2026-02-14T21:00:00Z",
+      "description": "Daily security audit report and findings",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1SV-pFPRa9mVWU-H9mfmW2x5GYBS-fBos"
     },
     {
       "id": "4",
+      "name": "Security Audit (Weekly Summary)",
+      "emoji": "🛡️",
+      "frequency": "Weekly",
+      "type": "folder",
+      "cron_expression": "0 21 * * 0",
+      "enabled": true,
+      "last_run": "2026-02-09T21:00:00Z",
+      "description": "Weekly roll-up of security posture and trends",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1T6i0XIXHdudRaG0UgTyMIech46X93S3X"
+    },
+    {
+      "id": "5",
+      "name": "Security Audits Root Folder",
+      "emoji": "📂",
+      "frequency": "Weekly",
+      "type": "folder",
+      "cron_expression": "0 21 * * 0",
+      "enabled": true,
+      "last_run": "2026-02-14T19:20:00Z",
+      "description": "Root folder containing all security audit subfolders",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1-8xZokEYM0mWGI4E4H-xRv0mEx2vJtpp"
+    },
+    {
+      "id": "6",
       "name": "YouTube Audits",
       "emoji": "🎬",
       "frequency": "Weekly",

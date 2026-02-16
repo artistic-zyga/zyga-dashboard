@@ -2,7 +2,17 @@
   "columns": {
     "todo": {
       "name": "To Do",
-      "tasks": []
+      "tasks": [
+        {
+          "id": "01a8c8b5-14b6-4592-a872-5a164c14652f",
+          "title": "Set up YouTube API access for Zyga (future)",
+          "description": "Pending: configure YouTube Data API access (and optional OAuth) when Jeswin is ready, then store credentials in .secrets/youtube.env.",
+          "priority": "medium",
+          "created_at": "2026-02-14T19:40:35.636481Z",
+          "updated_at": "2026-02-14T19:40:35.636598Z",
+          "created_by": "user"
+        }
+      ]
     },
     "in_progress": {
       "name": "In Progress",
@@ -42,6 +52,24 @@
           "priority": "medium",
           "created_at": "2026-02-11T10:30:00Z",
           "updated_at": "2026-02-16T10:10:53.023Z",
+          "created_by": "user"
+        },
+        {
+          "id": "76dd9f8c-918f-497a-90ca-813f782c9887",
+          "title": "Find the top 10 refrigerators under 25,000 in flipkart",
+          "description": "Compare all the features of the top 10 refrigerators and give suggestion of which would be the best to buy for a family of 3 living in Chennai",
+          "priority": "medium",
+          "created_at": "2026-02-11T20:49:57.836Z",
+          "updated_at": "2026-02-11T21:23:26.704102Z",
+          "created_by": "user"
+        },
+        {
+          "id": "f17124ce-af98-45c3-b74c-69009422258a",
+          "title": "Tell a Joke",
+          "description": "Find a joke about cricket and share it with me",
+          "priority": "medium",
+          "created_at": "2026-02-14T17:52:45.007Z",
+          "updated_at": "2026-02-14T17:53:07Z",
           "created_by": "user"
         }
       ]
